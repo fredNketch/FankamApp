@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FankamApp.Pages.SplashScreenPage"
+             BackgroundColor="{StaticResource FankamOrange}"
+             Shell.NavBarIsVisible="False">
+    
+    <Grid>
+        <!-- Blurred background image with orange overlay -->
+        <Grid>
+            <Image Source="cheerful_doctor.png"
+                   Aspect="AspectFill"
+                   Opacity="0.3">
+                <Image.Clip>
+                    <RectangleGeometry Rect="0,0,1000,1000"/>
+                </Image.Clip>
+            </Image>
+            <!-- Orange overlay -->
+            <BoxView BackgroundColor="{StaticResource FankamOrange}"
+                     Opacity="0.7"/>
+        </Grid>
+
+        <!-- Decorative shapes -->
+        <Grid>
+            <!-- Large light orange blob top-left -->
+            <BoxView BackgroundColor="{StaticResource FankamLightOrange}"
+                     Opacity="0.4"
+                     HorizontalOptions="Start"
+                     VerticalOptions="Start"
+                     WidthRequest="300"
+                     HeightRequest="300"
+                     CornerRadius="150"
+                     Margin="-100,-50,0,0"/>
+            
+            <!-- Large light orange blob bottom-right -->
+            <BoxView BackgroundColor="{StaticResource FankamLightOrange}"
+                     Opacity="0.4"
+                     HorizontalOptions="End"
+                     VerticalOptions="End"
+                     WidthRequest="250"
+                     HeightRequest="250"
+                     CornerRadius="125"
+                     Margin="0,0,-80,-100"/>
+        </Grid>
+
+        <!-- Plus signs (medical crosses) -->
+        <Grid>
+            <!-- Plus sign left of logo -->
+            <Label Text="+"
+                   TextColor="{StaticResource FankamLightOrange}"
+                   FontSize="60"
+                   FontAttributes="Bold"
+                   Opacity="0.6"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   Margin="-120,0,0,0"/>
+            
+            <!-- Plus sign right of logo -->
+            <Label Text="+"
+                   TextColor="{StaticResource FankamLightOrange}"
+                   FontSize="60"
+                   FontAttributes="Bold"
+                   Opacity="0.6"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   Margin="120,0,0,0"/>
+            
+            <!-- Plus sign bottom-left -->
+            <Label Text="+"
+                   TextColor="{StaticResource FankamLightOrange}"
+                   FontSize="50"
+                   FontAttributes="Bold"
+                   Opacity="0.5"
+                   HorizontalOptions="Start"
+                   VerticalOptions="End"
+                   Margin="40,0,0,-200"/>
+        </Grid>
+
+        <!-- Small white circle with orange dot -->
+        <Frame BackgroundColor="White"
+               CornerRadius="15"
+               WidthRequest="30"
+               HeightRequest="30"
+               HasShadow="False"
+               Padding="0"
+               HorizontalOptions="End"
+               VerticalOptions="Start"
+               Margin="0,100,50,0">
+            <BoxView BackgroundColor="{StaticResource FankamLightOrange}"
+                     WidthRequest="20"
+                     HeightRequest="20"
+                     CornerRadius="10"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Center"/>
+        </Frame>
+
+        <!-- Main content centered -->
+        <VerticalStackLayout VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           Spacing="20">
+            <!-- Logo: White circle with orange cross and black chemical structure -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="100"
+                   WidthRequest="200"
+                   HeightRequest="200"
+                   HasShadow="True"
+                   Padding="20"
+                   IsClippedToBounds="True">
+                <Grid>
+                    <!-- Orange medical cross -->
+                    <Grid>
+                        <BoxView BackgroundColor="{StaticResource FankamOrange}"
+                                 WidthRequest="80"
+                                 HeightRequest="15"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"/>
+                        <BoxView BackgroundColor="{StaticResource FankamOrange}"
+                                 WidthRequest="15"
+                                 HeightRequest="80"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"/>
+                    </Grid>
+                    <!-- Black chemical structure overlay (simplified with BoxViews) -->
+                    <Grid>
+                        <!-- Ring structure -->
+                        <BoxView BackgroundColor="Black"
+                                 WidthRequest="60"
+                                 HeightRequest="60"
+                                 CornerRadius="30"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Opacity="0.8"/>
+                        <!-- Side chain -->
+                        <BoxView BackgroundColor="Black"
+                                 WidthRequest="30"
+                                 HeightRequest="3"
+                                 HorizontalOptions="End"
+                                 VerticalOptions="Center"
+                                 Margin="0,0,10,0"
+                                 Opacity="0.8"/>
+                    </Grid>
+                </Grid>
+            </Frame>
+
+            <!-- App name -->
+            <Label Text="APPHISTAMINE"
+                   TextColor="White"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+
+            <!-- Slogan -->
+            <Label Text="Votre santé, notre bien-être"
+                   TextColor="White"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,-10,0,0"/>
+        </VerticalStackLayout>
+
+        <!-- Green circular button at bottom -->
+        <Frame BackgroundColor="{StaticResource FankamGreen}"
+               CornerRadius="40"
+               WidthRequest="80"
+               HeightRequest="80"
+               HasShadow="True"
+               Padding="0"
+               HorizontalOptions="Center"
+               VerticalOptions="End"
+               Margin="0,0,0,50">
+            <Label Text="/"
+                   FontSize="40"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnContinueClicked"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </Frame>
+    </Grid>
+</ContentPage>
+

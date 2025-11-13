@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FankamApp.Pages.AccueilPage"
+             BackgroundColor="White"
+             Shell.NavBarIsVisible="False">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header with orange background -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource FankamOrange}"
+                StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,30,30"/>
+            </Border.StrokeShape>
+            <VerticalStackLayout Padding="20,50,20,20"
+                              Spacing="15">
+                <!-- Welcome text with icons -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Grid.Column="0"
+                           Text="Bienvenue, "
+                           TextColor="White"
+                           FontSize="18"
+                           VerticalOptions="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Bienvenue, " FontSize="18" TextColor="White"/>
+                                <Span Text="Franck" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <!-- Crown icon (gold) - using icon_notification as placeholder, should be crown icon -->
+                    <Image Source="icon_crown.png"
+                           WidthRequest="24"
+                           HeightRequest="24"
+                           Grid.Column="1"
+                           Margin="10,0,10,0"
+                           VerticalOptions="Center"/>
+                    <!-- Bell icon (notification) -->
+                    <Image Source="icon_notification.png"
+                           WidthRequest="24"
+                           HeightRequest="24"
+                           Grid.Column="2"
+                           VerticalOptions="Center"/>
+                </Grid>
+
+                <!-- Search bar -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <!-- Empty column left -->
+                    <Grid Grid.Column="0"/>
+                    <!-- Search bar centered -->
+                    <Border Grid.Column="1"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            HeightRequest="45">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22"/>
+                        </Border.StrokeShape>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Image Source="icon_search.png"
+                                   WidthRequest="20"
+                                   HeightRequest="20"
+                                   Margin="15,0,0,0"
+                                   VerticalOptions="Center"
+                                   Grid.Column="0"/>
+                            <Entry x:Name="SearchEntry"
+                                   Placeholder="entrer votre recherche ici..."
+                                   PlaceholderColor="{StaticResource Gray400}"
+                                   TextColor="#000000"
+                                   BackgroundColor="Transparent"
+                                   FontSize="14"
+                                   Margin="10,0,15,0"
+                                   Grid.Column="1"
+                                   Focused="OnSearchFocused"
+                                   Completed="OnSearchCompleted"/>
+                        </Grid>
+                    </Border>
+                    <!-- Empty column right -->
+                    <Grid Grid.Column="2"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Main content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,20,20,20"
+                               Spacing="25">
+                <!-- Actualités section -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Text="Actualités"
+                           TextColor="Black"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           Grid.Column="0"/>
+                    <Label Text="voir tout >"
+                           TextColor="{StaticResource FankamBlue}"
+                           FontSize="14"
+                           Grid.Column="1"
+                           VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSeeAllNewsTapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+
+                <!-- News cards horizontal scroll -->
+                <ScrollView Orientation="Horizontal"
+                          HeightRequest="200">
+                    <HorizontalStackLayout Spacing="15">
+                        <!-- News Card 1 -->
+                        <Frame BackgroundColor="White"
+                               CornerRadius="15"
+                               HasShadow="True"
+                               WidthRequest="280"
+                               HeightRequest="200"
+                               Padding="0"
+                               IsClippedToBounds="True">
+                            <Grid>
+                                <Image Source="conseils.png"
+                                       Aspect="AspectFill"
+                                       HeightRequest="200"/>
+                                <BoxView BackgroundColor="Black"
+                                         Opacity="0.5"
+                                         HeightRequest="200"/>
+                                <VerticalStackLayout VerticalOptions="End"
+                                                   Padding="15"
+                                                   Spacing="5">
+                                    <Label Text="Zoom sur les aliments riche en histamine"
+                                           TextColor="White"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           MaxLines="2"/>
+                                    <Label Text="Hervé M. Dupont"
+                                           TextColor="White"
+                                           FontSize="12"
+                                           Opacity="0.9"/>
+                                    <Button Text="Voir"
+                                            BackgroundColor="{StaticResource FankamOrange}"
+                                            TextColor="White"
+                                            FontSize="14"
+                                            CornerRadius="15"
+                                            HeightRequest="35"
+                                            WidthRequest="80"
+                                            HorizontalOptions="End"
+                                            Margin="0,10,0,0"
+                                            Clicked="OnViewNewsClicked"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+
+                        <!-- News Card 2 -->
+                        <Frame BackgroundColor="White"
+                               CornerRadius="15"
+                               HasShadow="True"
+                               WidthRequest="280"
+                               HeightRequest="200"
+                               Padding="0"
+                               IsClippedToBounds="True">
+                            <Grid>
+                                <Image Source="education.png"
+                                       Aspect="AspectFill"
+                                       HeightRequest="200"/>
+                                <BoxView BackgroundColor="Black"
+                                         Opacity="0.5"
+                                         HeightRequest="200"/>
+                                <VerticalStackLayout VerticalOptions="End"
+                                                   Padding="15"
+                                                   Spacing="5">
+                                    <Label Text="Article titre"
+                                           TextColor="White"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           MaxLines="2"/>
+                                    <Label Text="Auteur"
+                                           TextColor="White"
+                                           FontSize="12"
+                                           Opacity="0.9"/>
+                                    <Button Text="Voir"
+                                            BackgroundColor="{StaticResource FankamOrange}"
+                                            TextColor="White"
+                                            FontSize="14"
+                                            CornerRadius="15"
+                                            HeightRequest="35"
+                                            WidthRequest="80"
+                                            HorizontalOptions="End"
+                                            Margin="0,10,0,0"
+                                            Clicked="OnViewNewsClicked"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </HorizontalStackLayout>
+                </ScrollView>
+
+                <!-- Modules section -->
+                <Label Text="Modules"
+                       TextColor="Black"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       Margin="0,10,0,0"/>
+
+                <!-- Modules grid -->
+                <Grid RowSpacing="15"
+                      ColumnSpacing="15">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Module 1: Education -->
+                    <Frame Grid.Row="0"
+                           Grid.Column="0"
+                           BackgroundColor="White"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           Padding="0"
+                           IsClippedToBounds="True">
+                        <Grid>
+                            <Image Source="education.png"
+                                   Aspect="AspectFill"/>
+                            <BoxView BackgroundColor="{StaticResource FankamOrange}"
+                                     Opacity="0.7"/>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Frame BackgroundColor="{StaticResource FankamOrange}"
+                                       CornerRadius="20"
+                                       WidthRequest="40"
+                                       HeightRequest="40"
+                                       Padding="0"
+                                       Margin="10,10,0,0"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Start"
+                                       Grid.Row="0">
+                                    <Label Text="→"
+                                           TextColor="White"
+                                           FontSize="20"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Frame>
+                                <Label Grid.Row="1"
+                                       Text="Education sur L'histamine"
+                                       TextColor="White"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       Padding="15,0,15,15"
+                                       MaxLines="2">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Education sur " FontSize="14" FontAttributes="Bold"/>
+                                            <Span Text="L'histamine" FontSize="14" FontAttributes="Bold"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Module 2: Liste D'Aliments -->
+                    <Frame Grid.Row="0"
+                           Grid.Column="1"
+                           BackgroundColor="White"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           Padding="0"
+                           IsClippedToBounds="True">
+                        <Grid>
+                            <Image Source="nutritionniste.png"
+                                   Aspect="AspectFill"/>
+                            <BoxView BackgroundColor="{StaticResource FankamBlue}"
+                                     Opacity="0.7"/>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Frame BackgroundColor="{StaticResource FankamBlue}"
+                                       CornerRadius="20"
+                                       WidthRequest="40"
+                                       HeightRequest="40"
+                                       Padding="0"
+                                       Margin="10,10,0,0"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Start"
+                                       Grid.Row="0">
+                                    <Label Text="→"
+                                           TextColor="White"
+                                           FontSize="20"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Frame>
+                                <Label Grid.Row="1"
+                                       Text="Liste D'Aliments"
+                                       TextColor="White"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       Padding="15,0,15,15"
+                                       MaxLines="2">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Liste " FontSize="14" FontAttributes="Bold"/>
+                                            <Span Text="D'Aliments" FontSize="14" FontAttributes="Bold"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Module 3: Conseils -->
+                    <Frame Grid.Row="1"
+                           Grid.Column="0"
+                           BackgroundColor="White"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           Padding="0"
+                           IsClippedToBounds="True">
+                        <Grid>
+                            <Image Source="conseils.png"
+                                   Aspect="AspectFill"/>
+                            <BoxView BackgroundColor="{StaticResource FankamGreen}"
+                                     Opacity="0.7"/>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Frame BackgroundColor="{StaticResource FankamGreen}"
+                                       CornerRadius="20"
+                                       WidthRequest="40"
+                                       HeightRequest="40"
+                                       Padding="0"
+                                       Margin="10,10,0,0"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Start"
+                                       Grid.Row="0">
+                                    <Label Text="→"
+                                           TextColor="White"
+                                           FontSize="20"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Frame>
+                                <Label Grid.Row="1"
+                                       Text="Conseils"
+                                       TextColor="White"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       Padding="15,0,15,15"/>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Module 4: Outils -->
+                    <Frame Grid.Row="1"
+                           Grid.Column="1"
+                           BackgroundColor="White"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           Padding="0"
+                           IsClippedToBounds="True">
+                        <Grid>
+                            <Image Source="outils.png"
+                                   Aspect="AspectFill"/>
+                            <BoxView BackgroundColor="{StaticResource FankamGreen}"
+                                     Opacity="0.7"/>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Frame BackgroundColor="{StaticResource FankamGreen}"
+                                       CornerRadius="20"
+                                       WidthRequest="40"
+                                       HeightRequest="40"
+                                       Padding="0"
+                                       Margin="10,10,0,0"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Start"
+                                       Grid.Row="0">
+                                    <Label Text="→"
+                                           TextColor="White"
+                                           FontSize="20"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Frame>
+                                <Label Grid.Row="1"
+                                       Text="Outils"
+                                       TextColor="White"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       Padding="15,0,15,15"/>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom navigation bar -->
+        <Border Grid.Row="2"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                HeightRequest="70">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,0,0"/>
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="Black"
+                        Offset="0,-2"
+                        Radius="5"
+                        Opacity="0.1"/>
+            </Border.Shadow>
+            <Grid Padding="0,10,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Home (Crown icon - active) -->
+                <VerticalStackLayout Grid.Column="0"
+                                   HorizontalOptions="Center"
+                                   Spacing="5">
+                    <Image Source="icon_home.png"
+                           WidthRequest="24"
+                           HeightRequest="24"/>
+                    <Label Text="Accueil"
+                           TextColor="{StaticResource FankamOrange}"
+                           FontSize="12"/>
+                </VerticalStackLayout>
+
+                <!-- Search -->
+                <VerticalStackLayout Grid.Column="1"
+                                   HorizontalOptions="Center"
+                                   Spacing="5">
+                    <ImageButton Source="icon_todolist.png"
+                               WidthRequest="24"
+                               HeightRequest="24"
+                               BackgroundColor="Transparent"
+                               Clicked="OnSearchIconClicked"/>
+                    <Label Text="Liste"
+                           TextColor="{StaticResource Gray400}"
+                           FontSize="12"/>
+                </VerticalStackLayout>
+
+                <!-- Chat -->
+                <VerticalStackLayout Grid.Column="2"
+                                   HorizontalOptions="Center"
+                                   Spacing="5">
+                    <Image Source="icon_chat.png"
+                           WidthRequest="24"
+                           HeightRequest="24"/>
+                    <Label Text="Chat"
+                           TextColor="{StaticResource Gray400}"
+                           FontSize="12"/>
+                </VerticalStackLayout>
+
+                <!-- Profile (Lock icon) -->
+                <VerticalStackLayout Grid.Column="3"
+                                   HorizontalOptions="Center"
+                                   Spacing="5">
+                    <Image Source="icon_person.png"
+                           WidthRequest="24"
+                           HeightRequest="24"/>
+                    <Label Text="Profil"
+                           TextColor="{StaticResource Gray400}"
+                           FontSize="12"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>
+
